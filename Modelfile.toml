@@ -1,0 +1,43 @@
+name = "geolift-meridian-adapter"
+run = "docker run --rm -v \"$PWD/run:/run\" ${IMAGE} ${ARGS} > run/marketing_input.output.json"
+image = "geolift-meridian-adapter:local"
+args = ["{input:geolift_summary}"]
+
+[[inputs]]
+name = "geolift_summary"
+
+[inputs.schema]
+type = "object"
+required = ["model", "treatment", "results"]
+
+[inputs.schema.properties.model]
+type = "string"
+
+[inputs.schema.properties.treatment]
+type = "object"
+
+[inputs.schema.properties.results]
+type = "object"
+
+[[outputs]]
+name = "marketing_input"
+
+[outputs.schema]
+type = "object"
+required = []
+
+[outputs.schema.properties.sampling]
+type = "object"
+description = "Meridian sampling overrides derived from the GeoLift summary."
+
+[outputs.schema.properties.model_spec]
+type = "object"
+description = "Meridian model-spec overrides derived from the GeoLift treatment window."
+
+[outputs.schema.properties.response_curve]
+type = "object"
+description = "Meridian response-curve settings derived from GeoLift lift estimates."
+
+[outputs.schema.properties.adapter_context]
+type = "object"
+description = "Extra context preserved from GeoLift for traceability."

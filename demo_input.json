@@ -1,0 +1,32 @@
+{
+  "model": "geolift",
+  "data_source": "synthetic_demo",
+  "config": {
+    "seed": 11,
+    "num_locations": 10,
+    "num_periods": 40,
+    "treatment_locations": ["geo_1", "geo_2"],
+    "treatment_start_time": 31,
+    "treatment_end_time": 36,
+    "lift_pct": 0.12
+  },
+  "treatment": {
+    "locations": ["geo_1", "geo_2"],
+    "treatment_start_time": 31,
+    "treatment_end_time": 36,
+    "observed_treatment_outcome": 3123.5
+  },
+  "results": {
+    "average_att": 42.1,
+    "percent_lift": 0.14,
+    "incremental_outcome": 252.6,
+    "p_value": 0.08,
+    "scaled_l2_imbalance": 0.12,
+    "significant_at_90pct": true
+  },
+  "donor_weights": [
+    { "location": "geo_3", "weight": 0.41 },
+    { "location": "geo_4", "weight": 0.26 },
+    { "location": "geo_6", "weight": 0.18 }
+  ]
+}
